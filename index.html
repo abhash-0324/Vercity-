@@ -1,0 +1,327 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080e20">
+<meta name="description" content="Vercity Beast Browser. A modern browser for Android, Windows and more.">
+<title>Vercity — Beast Browser</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ background:#080e20;color:#fff;
+ font-family:Arial,Helvetica,sans-serif;
+ line-height:1.6;
+}
+a{text-decoration:none;color:inherit}
+header{
+ position:sticky;top:0;z-index:10;
+ background:#080e20ed;
+ border-bottom:1px solid #ffffff12;
+ backdrop-filter:blur(15px);
+}
+.nav{
+ max-width:1150px;margin:auto;padding:17px 22px;
+ display:flex;justify-content:space-between;
+ align-items:center;gap:15px;
+}
+.logo{display:flex;align-items:center;gap:12px;font-size:23px;font-weight:900}
+.lion{
+ width:43px;height:43px;border-radius:13px;
+ display:grid;place-items:center;
+ background:linear-gradient(135deg,#147bff,#1736a1);
+ font-size:26px;
+}
+.logo span:last-child{color:#50a2ff}
+nav{display:flex;gap:25px;font-size:14px;color:#c5d1e8}
+nav a:hover{color:#58aaff}
+.menu{display:none;background:#152441;color:white;border:0;padding:9px 13px;border-radius:8px}
+.hero{
+ max-width:1150px;margin:auto;padding:95px 22px 100px;
+ display:grid;grid-template-columns:1.2fr .8fr;
+ align-items:center;gap:40px;
+}
+.tag{
+ display:inline-block;padding:7px 13px;
+ background:#142b50;border:1px solid #2766b4;
+ border-radius:30px;color:#83bdff;font-size:12px;
+ letter-spacing:1px;font-weight:bold;
+}
+h1{font-size:clamp(43px,7vw,75px);line-height:1.06;margin:22px 0}
+.blue{color:#55a5ff}
+.hero p{color:#aabbd6;font-size:17px;max-width:570px}
+.actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:30px}
+.btn{
+ display:inline-block;padding:13px 21px;
+ border-radius:10px;font-weight:bold;
+ background:linear-gradient(120deg,#278bff,#2454d8);
+ color:white;border:1px solid #ffffff20;
+ cursor:pointer;
+}
+.btn:hover{filter:brightness(1.15);transform:translateY(-2px)}
+.btn.alt{background:#14213a;color:#d8e6ff}
+.browser-art{
+ min-height:300px;border:1px solid #244b83;
+ border-radius:30px;padding:25px;
+ background:radial-gradient(circle at 50% 40%,#164b92,#101d3a 65%,#0b1429);
+ display:grid;place-items:center;
+ box-shadow:0 20px 90px #1264d52b;
+}
+.lion-big{font-size:120px;filter:drop-shadow(0 0 30px #318bff)}
+.browser-art h2{font-size:26px;text-align:center}
+.browser-art p{font-size:13px;text-align:center;color:#9bbce9}
+section{padding:65px 22px}
+.wrap{max-width:1100px;margin:auto}
+.heading{text-align:center;margin-bottom:38px}
+.heading h2{font-size:35px;margin-bottom:8px}
+.heading p{color:#9eafc9}
+.downloads{background:#0c1529}
+.cards{
+ display:grid;grid-template-columns:repeat(2,1fr);gap:20px;
+}
+.card{
+ background:linear-gradient(145deg,#142440,#0d192e);
+ border:1px solid #253d60;
+ border-radius:18px;padding:27px;
+ transition:.2s;
+}
+.card:hover{border-color:#438fff;transform:translateY(-4px)}
+.platform{font-size:35px}
+.card h3{font-size:22px;margin:10px 0}
+.card p{color:#a6b6d0;font-size:14px;min-height:48px}
+.details{font-size:12px;color:#76b5ff;margin:15px 0}
+.card .btn{display:block;text-align:center}
+.features{
+ display:grid;grid-template-columns:repeat(3,1fr);gap:18px;
+}
+.feature{
+ background:#111e35;border:1px solid #203957;
+ border-radius:15px;padding:22px;
+}
+.feature .icon{font-size:30px}
+.feature h3{margin:10px 0}
+.feature p{font-size:14px;color:#a7b8d2}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
+.step{padding:20px;background:#101d34;border-radius:14px}
+.number{color:#58a5ff;font-size:25px;font-weight:bold}
+.step p{color:#9eafc9;font-size:13px}
+.banner{
+ background:linear-gradient(120deg,#123e83,#1268c6);
+ border-radius:23px;padding:45px 25px;text-align:center;
+}
+.banner p{color:#d7e9ff;margin:10px auto 20px;max-width:600px}
+footer{
+ border-top:1px solid #ffffff12;
+ padding:35px 20px;text-align:center;color:#91a4c1;
+ font-size:13px;
+}
+footer strong{color:white;font-size:19px}
+@media(max-width:750px){
+ .hero{grid-template-columns:1fr;padding-top:65px}
+ .browser-art{min-height:220px}
+ nav{display:none;position:absolute;top:70px;left:0;right:0;
+ background:#0c1529;padding:20px;flex-direction:column}
+ nav.show{display:flex}
+ .menu{display:block}
+ .cards{grid-template-columns:1fr}
+ .features{grid-template-columns:1fr}
+ .steps{grid-template-columns:1fr 1fr}
+ h1{font-size:48px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="nav">
+ <a class="logo" href="#">
+  <span class="lion">🦁</span>
+  <span>VERCITY</span>
+ </a>
+ <button class="menu" onclick="document.querySelector('nav').classList.toggle('show')">☰ Menu</button>
+ <nav>
+  <a href="#home">Home</a>
+  <a href="#downloads">Downloads</a>
+  <a href="#features">Features</a>
+  <a href="#install">Installation</a>
+ </nav>
+</div>
+</header>
+
+<main>
+<section class="hero" id="home">
+ <div>
+  <span class="tag">⚡ THE NEXT GENERATION BROWSER</span>
+  <h1>Browse beyond <span class="blue">limits.</span></h1>
+  <p>
+   Meet Vercity Beast Browser. A modern browsing experience
+   designed for speed, simplicity and freedom.
+   Your internet. Your rules.
+  </p>
+  <div class="actions">
+   <a class="btn" href="#downloads">↓ Download Vercity</a>
+   <a class="btn alt" href="#features">Explore Features</a>
+  </div>
+ </div>
+ <div class="browser-art">
+  <div>
+   <div class="lion-big">🦁</div>
+   <h2>VERCITY</h2>
+   <p>BEAST BROWSER</p>
+  </div>
+ </div>
+</section>
+
+<section class="downloads" id="downloads">
+<div class="wrap">
+ <div class="heading">
+  <span class="tag">GET VERCITY</span>
+  <h2>Choose your platform.</h2>
+  <p>Find the right Vercity package for your device.</p>
+ </div>
+
+ <div class="cards">
+  <div class="card">
+   <div class="platform">🤖</div>
+   <h3>Android APK</h3>
+   <p>Install Vercity on your Android smartphone and tablet.</p>
+   <div class="details">Android 6.0+ · APK</div>
+   <a class="btn download" data-file="android" href="https://github.com/YOUR-USERNAME/YOUR-REPO/releases/latest">
+    Download APK ↓
+   </a>
+  </div>
+
+  <div class="card">
+   <div class="platform">🪟</div>
+   <h3>Windows</h3>
+   <p>Bring Vercity to your Windows desktop and laptop.</p>
+   <div class="details">Windows 10 / 11</div>
+   <a class="btn download" data-file="windows" href="https://github.com/YOUR-USERNAME/YOUR-REPO/releases/latest">
+    Download EXE ↓
+   </a>
+  </div>
+
+  <div class="card">
+   <div class="platform">🐧</div>
+   <h3>Linux</h3>
+   <p>Explore Vercity on your favourite Linux distribution.</p>
+   <div class="details">Linux · 64-bit</div>
+   <a class="btn download" data-file="linux" href="https://github.com/YOUR-USERNAME/YOUR-REPO/releases/latest">
+    Download AppImage ↓
+   </a>
+  </div>
+
+  <div class="card">
+   <div class="platform">🍎</div>
+   <h3>macOS</h3>
+   <p>Experience Vercity on your Mac computer.</p>
+   <div class="details">Apple Silicon / Intel</div>
+   <a class="btn download" data-file="mac" href="https://github.com/YOUR-USERNAME/YOUR-REPO/releases/latest">
+    Get macOS build ↓
+   </a>
+  </div>
+ </div>
+</div>
+</section>
+
+<section id="features">
+<div class="wrap">
+ <div class="heading">
+  <span class="tag">WHY VERCITY?</span>
+  <h2>Built for your browsing life.</h2>
+  <p>A clean interface with useful browsing features.</p>
+ </div>
+ <div class="features">
+  <div class="feature">
+   <div class="icon">⚡</div>
+   <h3>Fast experience</h3>
+   <p>A simple interface designed to keep browsing smooth.</p>
+  </div>
+  <div class="feature">
+   <div class="icon">🔒</div>
+   <h3>Your privacy</h3>
+   <p>Privacy-focused design and easy access to browser settings.</p>
+  </div>
+  <div class="feature">
+   <div class="icon">🌙</div>
+   <h3>Dark design</h3>
+   <p>Enjoy a modern dark interface with blue highlights.</p>
+  </div>
+  <div class="feature">
+   <div class="icon">📑</div>
+   <h3>Multiple tabs</h3>
+   <p>Keep your browsing organised with tabs.</p>
+  </div>
+  <div class="feature">
+   <div class="icon">🔍</div>
+   <h3>Smart search</h3>
+   <p>Find what you need with your preferred search engine.</p>
+  </div>
+  <div class="feature">
+   <div class="icon">📥</div>
+   <h3>Downloads</h3>
+   <p>Get your browser packages from one convenient place.</p>
+  </div>
+ </div>
+</div>
+</section>
+
+<section id="install" class="downloads">
+<div class="wrap">
+ <div class="heading">
+  <h2>Get started in seconds.</h2>
+  <p>Install Vercity on your Android device.</p>
+ </div>
+ <div class="steps">
+  <div class="step"><div class="number">01</div><h3>Download</h3><p>Get the Android APK from the downloads section.</p></div>
+  <div class="step"><div class="number">02</div><h3>Allow</h3><p>Allow installation from your browser if Android asks.</p></div>
+  <div class="step"><div class="number">03</div><h3>Install</h3><p>Open the downloaded APK and install it.</p></div>
+  <div class="step"><div class="number">04</div><h3>Enjoy</h3><p>Open Vercity and start browsing.</p></div>
+ </div>
+</div>
+</section>
+
+<section>
+<div class="wrap">
+ <div class="banner">
+  <h2>Enter the Vercity universe.</h2>
+  <p>One brand. One browser. A new way to explore the internet.</p>
+  <a class="btn" href="#downloads">Get Vercity Now ↓</a>
+ </div>
+</div>
+</section>
+</main>
+
+<footer>
+ <strong>🦁 VERCITY</strong>
+ <p>BEAST BROWSER</p>
+ <p>© <span id="year"></span> Vercity. All rights reserved.</p>
+ <p>Made for explorers.</p>
+</footer>
+
+<script>
+document.getElementById("year").textContent =
+new Date().getFullYear();
+
+// Highlight the visitor's platform
+const ua = navigator.userAgent.toLowerCase();
+let platform = "other";
+if (/android/.test(ua)) platform = "android";
+else if (/windows/.test(ua)) platform = "windows";
+else if (/linux/.test(ua)) platform = "linux";
+else if (/macintosh|mac os/.test(ua)) platform = "mac";
+
+document.querySelectorAll(".download").forEach(button => {
+ if(button.dataset.file === platform) {
+  button.textContent = "Recommended for your device ↓";
+ }
+});
+</script>
+
+</body>
+  </html>
+  
